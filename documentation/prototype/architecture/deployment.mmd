@@ -1,0 +1,36 @@
+C4Deployment
+title C4 Deployment — локальный стенд RUNC
+accTitle: C4 Deployment — локальный стенд RUNC
+accDescr: Локальная версия RUNC запускается на рабочей станции Windows. Веб-браузер обращается по HTTP к Django Web Application. Отдельный процесс Telegram Bot использует ту же SQLite-базу и взаимодействует с внешней платформой Telegram через HTTPS Bot API.
+
+Deployment_Node(workstation, "Рабочая станция", "Windows") {
+    Container(browser, "Веб-браузер", "Браузер", "Открывает интерфейс RUNC и отправляет HTTP-запросы Django Web Application.")
+
+    Container(web, "Django Web Application", "Python 3.12 · Django 5.2.15", "Серверный интерфейс на Django Templates. Обрабатывает авторизацию, роли, мероприятия, смены, заявки, посещаемость, часы и отчёты.")
+
+    Container(bot, "Telegram Bot Process", "Python 3.12 · aiogram 3.29.1", "Отдельный процесс. Обрабатывает команды и callback-запросы, получает обновления через long polling и отправляет уведомления.")
+
+    ContainerDb(db, "SQLite Database", "SQLite 3 · файл базы данных", "Общая локальная база. Хранит пользователей, роли, мероприятия, смены, заявки, посещаемость, часы, историю участия и очередь уведомлений bot_outbox.")
+}
+
+Deployment_Node(telegram_cloud, "Платформа Telegram", "Облачный сервис") {
+    Container(telegram_api, "Telegram Bot API", "HTTPS API", "Принимает запросы бота на получение обновлений и отправку сообщений пользователям.")
+}
+
+Rel_D(browser, web, "Открывает интерфейс и отправляет запросы", "HTTP · локальный запуск")
+Rel_L(web, db, "Читает и сохраняет данные; добавляет записи в bot_outbox", "Django ORM · SQLite")
+Rel_R(bot, db, "Читает общие данные и bot_outbox; обновляет состояние уведомлений", "Django ORM · SQLite")
+Rel_D(bot, telegram_api, "Получает обновления и отправляет сообщения", "HTTPS · long polling / Bot API")
+
+UpdateRelStyle(browser, web, $offsetX="55", $offsetY="-35")
+UpdateRelStyle(web, db, $offsetX="45", $offsetY="-35")
+UpdateRelStyle(bot, db, $offsetX="-45", $offsetY="35")
+UpdateRelStyle(bot, telegram_api, $offsetX="55", $offsetY="-35")
+
+UpdateElementStyle(browser, $bgColor="#286796", $borderColor="#286796")
+UpdateElementStyle(web, $bgColor="#4A365F", $borderColor="#4A365F")
+UpdateElementStyle(bot, $bgColor="#477B68", $borderColor="#477B68")
+UpdateElementStyle(db, $bgColor="#E8D9B7", $borderColor="#A78B58")
+UpdateElementStyle(telegram_api, $bgColor="#595959", $borderColor="#595959")
+
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

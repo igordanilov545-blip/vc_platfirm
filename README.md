@@ -119,8 +119,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start-windows.ps1 -WithBot
 
 Страница авторизации: `/login/`.
 
-Данные локальной учётной записи менеджера находятся в `documentation/dev_credentials.md`.
-
 Подробная инструкция: [README.windows.md](README.windows.md).
 
 ---
@@ -132,12 +130,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start-windows.ps1 -WithBot
 - [Индекс документации](documentation/README.md)
 - [Архитектура проекта](documentation/architecture.md)
 - [Модель разграничения доступа](documentation/access-control.md)
-- [Сценарии пользователей](documentation/user-scenarios.md)
-- [Пути пользователей в веб-приложении](documentation/user-journeys-web.md)
-- [Пути пользователей в Telegram-боте](documentation/user-journeys-bot.md)
 - [Схема базы данных](documentation/db.md)
-- [План реализации](documentation/implementation-plan.md)
-
 ---
 
 ## Назначение проекта
